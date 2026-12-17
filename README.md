@@ -21,7 +21,7 @@
 
 이 저장소 폴더가 그대로 크롬 확장이에요. 다른 프로그램이나 확장은 필요 없어요.
 
-1. 이 저장소를 내려받습니다. GitHub에서 **Code → Download ZIP** 후 압축을 풀거나 `git clone` 하면 돼요.
+1. [**ZIP 파일 내려받기**](https://github.com/0kim/xmas-wheel/archive/refs/heads/main.zip)를 눌러 받은 뒤 압축을 풉니다. GitHub의 **Code → Download ZIP** 이나 `git clone` 으로 받아도 돼요.
 2. Chrome 주소창에 `chrome://extensions` 를 입력합니다.
 3. 오른쪽 위 **개발자 모드**를 켭니다.
 4. **압축해제된 확장 프로그램을 로드합니다**를 누르고, 내려받은 폴더(`manifest.json`이 있는 폴더)를 고릅니다.
