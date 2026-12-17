@@ -9,11 +9,29 @@
 
 ## 설치
 
-1. 데스크탑 Chrome 또는 Edge에 [Tampermonkey](https://www.tampermonkey.net/) 확장을 설치합니다.
-   Chrome은 `chrome://extensions` 에서 **개발자 모드**를 켜야 유저스크립트가 동작할 수 있어요.
-2. Tampermonkey 아이콘 → **새 스크립트 만들기** → 기본 내용을 지우고 [`xmas-wheel.user.js`](xmas-wheel.user.js) 내용을 통째로 붙여넣은 뒤 저장(Ctrl+S)합니다.
+두 가지 방법이 있어요. **방법 A(자체 확장)를 권장**해요.
 
-**설치 없이 한 번만 써보기:** 사이트에서 F12 → Console 탭에 파일 내용을 붙여넣고 Enter. 새로고침하면 사라져요.
+### 방법 A. 자체 크롬 확장으로 설치 (권장)
+
+이 저장소 폴더가 그대로 크롬 확장이에요. 다른 확장(Tampermonkey 등)이 필요 없어요.
+
+1. 이 저장소를 내려받습니다. GitHub에서 **Code → Download ZIP** 후 압축을 풀거나 `git clone` 하면 돼요.
+2. Chrome 주소창에 `chrome://extensions` 를 입력합니다.
+3. 오른쪽 위 **개발자 모드**를 켭니다.
+4. **압축해제된 확장 프로그램을 로드합니다**를 누르고, 내려받은 폴더(`manifest.json`이 있는 폴더)를 고릅니다.
+5. 목록에 "XMAS N Car Meet - Racing Wheel"이 생기면 끝이에요.
+
+- 업데이트: 폴더 내용을 새 버전으로 바꾼 뒤 `chrome://extensions`에서 이 확장의 새로고침(↻) 버튼을 눌러요.
+- 폴더를 지우면 확장이 동작하지 않으니, 지우지 않을 곳에 두세요.
+- Edge도 똑같이 `edge://extensions`에서 설치할 수 있어요.
+
+### 방법 B. Tampermonkey 유저스크립트로 설치
+
+1. Chrome 웹 스토어에서 [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo)를 설치합니다. 개발자가 *Jan Biniok*인 공식 페이지인지 확인하세요.
+2. Chrome 138 이상은 `chrome://extensions` → Tampermonkey **세부정보** → **사용자 스크립트 허용**을 켜야 해요. 메뉴가 보이지 않으면 개발자 모드를 켜세요.
+3. Tampermonkey 아이콘 → **새 스크립트 만들기** → 기본 내용을 지우고 [`xmas-wheel.user.js`](xmas-wheel.user.js) 내용을 통째로 붙여넣은 뒤 저장(Ctrl+S)합니다.
+
+**설치 없이 한 번만 써보기:** 사이트에서 F12 → Console 탭에 `xmas-wheel.user.js` 내용을 붙여넣고 Enter. 새로고침하면 사라져요.
 
 ## 사용법
 
@@ -48,8 +66,23 @@
 - **핸들이 가운데로 안 돌아와요**: 브라우저는 포스 피드백을 지원하지 않아요. Logitech은 G HUB에서 *센터링 스프링*을 켜면 돼요.
 - **안 되는 경우 알려줄 것**: 휠 모델명과 설정 창의 `입력 원본` 화면 캡처.
 
+## 보안·프라이버시
+
+**자체 확장(방법 A)**
+- 권한을 하나도 요청하지 않아요(`permissions` 없음). `xmasncarmeet.com` 페이지에만 스크립트를 넣고, 다른 사이트에서는 실행되지 않아요.
+- 백그라운드 스크립트가 없고, 외부로 데이터를 보내는 코드(fetch, XHR, WebSocket 등)가 없어요.
+- 코드가 이 폴더의 파일 두 개(`manifest.json`, `xmas-wheel.user.js`)뿐이라 직접 확인할 수 있어요.
+- 저장하는 건 휠 설정값 하나(`xmasWheel.cfg.v1`)뿐이고, 그 사이트의 브라우저 저장소에만 남아요.
+- 개발자 모드를 켜 두면 Chrome이 가끔 "개발자 모드 확장 프로그램 사용 중지" 안내를 띄울 수 있어요. 무시하거나 닫으면 돼요.
+- 개발자 모드는 압축해제된 확장을 설치하기 위한 설정이에요. 이 확장의 권한을 늘리지는 않아요.
+
+**Tampermonkey(방법 B)를 쓴다면**
+- Tampermonkey는 소스 코드가 비공개이고, 기본 설정에서는 모든 사이트를 읽고 바꿀 수 있는 권한을 가져요.
+- `chrome://extensions` → Tampermonkey **세부정보** → **사이트 액세스**를 **특정 사이트에서**로 바꾸고 `https://xmasncarmeet.com`만 추가하세요.
+- 처음 실행할 때 묻는 익명 통계 수집은 거부할 수 있어요.
+
 ## 동작 원리
 
-게임이 노출하는 `window.__drive.setInput({ throttle, steer, brake })`(throttle·steer는 -1~1)에 매 프레임 Gamepad API로 읽은 휠 값을 넣습니다. 휠이 놓여 있으면 `setInput(null)`로 되돌려 키보드 입력이 살아 있게 합니다. 버튼 동작은 게임이 쓰는 키(Enter, Space, R, V)를 이벤트로 보내거나 화면 아래 버튼을 눌러서 처리합니다.
+게임이 노출하는 `window.__drive.setInput({ throttle, steer, brake })`(throttle·steer는 -1~1)에 매 프레임 Gamepad API로 읽은 휠 값을 넣습니다. 휠이 놓여 있으면 `setInput(null)`로 되돌려 키보드 입력이 살아 있게 합니다. 확장에서는 `"world": "MAIN"` 설정으로 페이지와 같은 환경에서 실행되어 `window.__drive`에 접근해요. 버튼 동작은 게임이 쓰는 키(Enter, Space, R, V)를 이벤트로 보내거나 화면 아래 버튼을 눌러서 처리합니다.
 
 사이트가 업데이트되어 `__drive.setInput`이 바뀌면 동작하지 않을 수 있어요.
