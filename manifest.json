@@ -1,13 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "XMAS N Car Meet - Racing Wheel",
-  "version": "1.0.0",
-  "description": "Drive xmasncarmeet.com with a USB racing wheel and pedals.",
+  "name": "XMAS N Car Meet - Racing Wheel & Gamepad",
+  "version": "1.1.0",
+  "description": "Drive xmasncarmeet.com with a USB racing wheel and pedals, or an Xbox / PlayStation controller.",
   "minimum_chrome_version": "111",
   "content_scripts": [
     {
-      "matches": ["https://xmasncarmeet.com/*"],
-      "js": ["xmas-wheel.js"],
+      "matches": [
+        "https://xmasncarmeet.com/*"
+      ],
+      "js": [
+        "xmas-wheel.js"
+      ],
       "run_at": "document_idle",
       "world": "MAIN"
     }
