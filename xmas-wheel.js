@@ -193,13 +193,18 @@
   function tick() {
     requestAnimationFrame(tick);
     const p = pickPad();
-    if (p !== st.pad || (p && kindOf(p) !== st.kind)) {
+    // Chrome returns a new Gamepad snapshot object on every getGamepads() call,
+    // so compare devices by slot and id, not by object identity.
+    const devKey = p ? `${p.index}|${p.id}|${kindOf(p)}` : '';
+    if (devKey !== st.devKey) {
       releaseAll();
       st.armed = {}; st.prevBtn = []; st.reverseGear = false;
-      st.pad = p;
+      st.devKey = devKey;
       if (p) st.kind = kindOf(p);
+      st.pad = p;
       ui.render();
     }
+    st.pad = p;
     const drv = window.__drive;
     if (!p) { release(drv); ui.update(); return; }
     const P = prof();

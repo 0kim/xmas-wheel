@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "XMAS N Car Meet - Racing Wheel & Gamepad",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Drive xmasncarmeet.com with a USB racing wheel and pedals, or an Xbox / PlayStation controller.",
   "minimum_chrome_version": "111",
   "content_scripts": [
