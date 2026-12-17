@@ -7,7 +7,7 @@
   "content_scripts": [
     {
       "matches": ["https://xmasncarmeet.com/*"],
-      "js": ["xmas-wheel.user.js"],
+      "js": ["xmas-wheel.js"],
       "run_at": "document_idle",
       "world": "MAIN"
     }

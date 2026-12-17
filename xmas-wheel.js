@@ -1,13 +1,4 @@
-// ==UserScript==
-// @name         XMAS N Car Meet - Racing Wheel
-// @namespace    xmas-wheel
-// @version      1.0.0
-// @description  Drive xmasncarmeet.com with a USB racing wheel and pedals (Gamepad API, analog steering and throttle)
-// @match        https://xmasncarmeet.com/*
-// @run-at       document-idle
-// @grant        none
-// ==/UserScript==
-
+// XMAS N Car Meet - Racing Wheel (Chrome extension content script, runs only on xmasncarmeet.com)
 /*
  * How it works
  * ------------
